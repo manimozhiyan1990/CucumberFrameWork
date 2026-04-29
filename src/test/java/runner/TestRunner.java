@@ -5,7 +5,7 @@ import io.cucumber.junit.CucumberOptions;
 import org.junit.runner.RunWith;
 
 @RunWith(Cucumber.class)
-@CucumberOptions(features = "src/test/java/featureFolder/FaceBook.feature",
+@CucumberOptions(features = "src/test/java/featureFolder/FBlogin.feature",
              glue = "stepDefinition",
              plugin = "pretty")
 
