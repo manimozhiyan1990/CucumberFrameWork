@@ -1,6 +1,6 @@
 package stepDefinition;
 
-import io.cucumber.java.PendingException;
+import base.BasePage;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,19 +14,24 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.io.IOException;
 import java.time.Duration;
 
-public class LoginStep {
+public class FaceBookLoginStep {
 
     WebDriver driver;
     WebDriverWait wait;
+    BasePage base ;
+
 
     @Given("user navigate Facebook home page")
-    public void user_navigate_facebook_home_page() {
+    public void user_navigate_facebook_home_page() throws IOException {
         driver = new ChromeDriver();
+        base = new BasePage(driver);
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
         driver.manage().window().maximize();
         driver.get("https://www.facebook.com/");
+        base.takeScreenshot("image 1");
     }
 
     @When("user enter username and password")
